@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: equipment
+    // Fields: name, type, price, rating, availability, lat, lng, image
+    //
+    // Collection: bookings
+    // Fields: equipmentId, equipmentName, date, time, duration, needOperator, status, userEmail, createdAt
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(email) {
+      return isAuthenticated() && request.auth.token.email == email;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (request.auth.token.email == "punyahsp27@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    // Equipment Rules
+    match /equipment/{equipmentId} {
+      allow read: if true; // Publicly readable
+      allow write: if isAdmin(); // Only admins can modify equipment
+    }
+
+    // Booking Rules
+    match /bookings/{bookingId} {
+      allow read: if isAuthenticated() && (isOwner(resource.data.userEmail) || isAdmin());
+      allow create: if isAuthenticated() && request.resource.data.userEmail == request.auth.token.email;
+      allow update, delete: if isAuthenticated() && (isOwner(resource.data.userEmail) || isAdmin());
+    }
+    
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

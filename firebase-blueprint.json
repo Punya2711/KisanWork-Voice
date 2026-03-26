@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Equipment": {
+      "title": "Equipment",
+      "description": "Agricultural equipment available for booking.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "price": { "type": "number" },
+        "rating": { "type": "number" },
+        "availability": { "type": "string", "enum": ["Available", "Busy"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "image": { "type": "string" }
+      },
+      "required": ["name", "type", "price", "availability"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Equipment booking records.",
+      "type": "object",
+      "properties": {
+        "equipmentId": { "type": "string" },
+        "equipmentName": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "duration": { "type": "number" },
+        "needOperator": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Confirmed", "Cancelled"] },
+        "userEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["equipmentId", "date", "time", "duration", "userEmail"]
+    }
+  },
+  "firestore": {
+    "/equipment": {
+      "schema": "Equipment",
+      "description": "Global collection of agricultural equipment."
+    },
+    "/bookings": {
+      "schema": "Booking",
+      "description": "User bookings for equipment."
+    }
+  }
+}

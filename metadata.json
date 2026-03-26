@@ -1,0 +1,8 @@
+{
+  "name": "KisanYantra",
+  "description": "A premium multilingual voice-activated agricultural equipment booking platform for modern farmers.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}
